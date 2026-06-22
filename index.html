@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Weather Dashboard</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+  <script
+  src="https://unpkg.com/leaflet/dist/leaflet.js">
+  </script>
+
+</head>
+<body>
+
+<div class="container">
+
+  <div class="search-box glass">
+      <input
+      type="text"
+      id="cityInput"
+      placeholder="Enter city">
+
+      <button onclick="getWeather()">
+        Search
+      </button>
+  </div>
+
+  <div class="top">
+
+      <div class="main-card glass">
+
+        <h1 id="city">City Name</h1>
+
+        <h2 id="temp">0°C</h2>
+
+        <p id="desc">Sky Description</p>
+
+        <hr>
+
+        <p>📅 <span id="date"></span></p>
+        <p>🕒 <span id="time"></span></p>
+
+      </div>
+
+      <div class="metric glass">
+        <img src="images/humidity.jpg">
+        <div>
+          <h3>Humidity</h3>
+          <p id="humidity">0%</p>
+        </div>
+      </div>
+
+      <div class="metric glass">
+        <img src="images/wind.jpg">
+        <div>
+          <h3>Wind</h3>
+          <p id="wind">0 km/h</p>
+        </div>
+      </div>
+
+      <div class="metric glass">
+        <img src="images/pressure.jpg">
+        <div>
+          <h3>Pressure</h3>
+          <p id="pressure">0 mb</p>
+        </div>
+      </div>
+
+      <div class="metric glass">
+        <img src="images/visibility.jpg">
+        <div>
+          <h3>Visibility</h3>
+          <p id="visibility">0 km</p>
+        </div>
+      </div>
+
+  </div>
+
+  <div class="middle">
+
+      <div class="glass aqi">
+        <h2>Air Quality Index</h2>
+
+        <h1 id="aqi">🟢 Good</h1>
+
+        <p id="aqiMessage">
+            Air quality is satisfactory.
+        </p>
+    </div>
+
+      <div class="glass sun">
+
+        <h2>Sunrise & Sunset</h2>
+
+        <div class="sun-box">
+            <img src="images/sunrise.jpg">
+            <div>
+              <h3>Sunrise</h3>
+              <p id="sunrise"></p>
+            </div>
+        </div>
+
+        <div class="sun-box">
+            <img src="images/sunset.jpg">
+            <div>
+              <h3>Sunset</h3>
+              <p id="sunset"></p>
+            </div>
+        </div>
+
+      </div>
+
+  </div>
+
+  <div class="glass chart-card">
+      <h2>Hourly Temperature</h2>
+      <canvas id="tempChart"></canvas>
+  </div>
+
+  <div class="glass chart-card">
+      <h2>Hourly Humidity</h2>
+      <canvas id="humidityChart"></canvas>
+  </div>
+
+  <div class="glass chart-card">
+      <h2>Hourly Wind Speed</h2>
+      <canvas id="windChart"></canvas>
+  </div>
+
+  <div class="glass map-card">
+      <h2>Location</h2>
+      <div id="map"></div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
